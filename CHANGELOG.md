@@ -6,6 +6,15 @@ The format is based on Keep a Changelog, and this project follows semantic versi
 
 ## [Unreleased]
 
+### Changed
+
+- Refreshed `uv.lock` to current dependency versions. `surrealdb` is pinned
+  to `>=1.0.0,<3` because 3.0 changes `query()` result shape and treats a
+  string such as `documents:0` as a table name, which breaks TurboSurrealDB
+  and its `mem://` test until the adapter is migrated.
+- Declared Python 3.14 support in package classifiers. The test suite
+  passed locally on 3.13 and 3.14. The default `.python-version` remains 3.13.
+
 ## [0.1.0a3] - 2026-06-17
 
 ### Fixed
