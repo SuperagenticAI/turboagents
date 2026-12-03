@@ -6,12 +6,15 @@ The format is based on Keep a Changelog, and this project follows semantic versi
 
 ## [Unreleased]
 
+## [0.1.0a4] - 2026-12-03
+
 ### Changed
 
-- Refreshed `uv.lock` to current dependency versions. `surrealdb` is pinned
-  to `>=1.0.0,<3` because 3.0 changes `query()` result shape and treats a
-  string such as `documents:0` as a table name, which breaks TurboSurrealDB
-  and its `mem://` test until the adapter is migrated.
+- Refreshed locked dependencies, including lancedb 0.42, faiss-cpu 1.16,
+  and chromadb 1.5.9. `surrealdb` is pinned to `>=1.0.0,<3` (lock lands on
+  2.0.0) because 3.0 changes `query()` result shape and treats a string such
+  as `documents:0` as a table name, which breaks TurboSurrealDB and its
+  `mem://` test until the adapter is migrated.
 - Declared Python 3.14 support in package classifiers. The test suite
   passed locally on 3.13 and 3.14. The default `.python-version` remains 3.13.
 
